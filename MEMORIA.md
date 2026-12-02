@@ -194,11 +194,29 @@ En todas las ejecuciones con regla saltó al menos una vez (entre 1 y 2 activaci
 - **El proyecto estaba dentro de una carpeta que ya era un repositorio Git** (la de sincronización del curso). Se creó un repositorio propio en la carpeta del proyecto, enlazado al del grupo.
 - **Se perdió la carpeta `.git`** al descomprimir una versión actualizada del proyecto encima de la original. Se reconectó con `git init`, `git remote add origin`, `git fetch` y `git reset origin/main`, sin perder archivos.
 - **"Tras 4 aterrizajes consecutivos" en la salida:** parecía un fallo de la regla, pero es la decisión de diseño de que una emergencia pase siempre primero. Se documentó en el apartado 4.
-- **Demasiadas clases para explicar:** la primera versión tenía 6 clases. Se integraron el `enum` de tipos en `Avion` y la utilidad de log en `GestorPistas`, dejando 4 clases sin cambiar el comportamiento.
+- **Demasiadas clases para explicar:** la primera versión tenía 6 clases. Entre los tres se decidió simplificarlo: se integraron el `enum` de tipos en `Avion` y la utilidad de log en `GestorPistas`, dejando 4 clases sin cambiar el comportamiento.
 
-## 10. BITÁCORA
+## 10. Metodología de trabajo: Scrum, Trello y Git
 
-Sprint de 5 días. El día 1 se documenta con una captura del tablero Trello al empezar y otra al terminar. Del día 2 al 5, con una captura al final del día.
+**Scrum con Trello.** El trabajo se organizó como un sprint de 5 días en el tablero `GRUPO_4_TorreDeControl`, con las listas *Backlog · Por hacer (Sprint) · En curso · En revisión · Hecho*. Hay 9 tarjetas (T1–T9), cada una con su responsable, etiquetas de tipo (Análisis, Código, Git, Documentación) y una checklist. Las tarjetas se movieron cada día, y la bitácora (apartado 11) recoge una captura del tablero al final de cada jornada.
+
+**Git y GitHub.** El repositorio del grupo es `fabioporceldev/Grupo_4_TorreDeControl`. Los tres integrantes tienen permiso de escritura.
+
+- **Mensajes de commit:** se sigue la convención *Conventional Commits* (`tipo: descripción`), por ejemplo `docs: añade bitácora del día 1 con capturas de Trello` o `refactor: reduce a 4 clases`. Tipos usados: `feat` (funcionalidad nueva), `fix` (arreglo), `refactor` (reorganizar sin cambiar el comportamiento), `test` (pruebas) y `docs` (documentación).
+- **Ramas:** desde el día 4, cada tarjeta pendiente de Trello se trabaja en su propia rama, y nadie hace commits directamente en `main`. El nombre sigue el formato `tipo/tN-descripcion` (en minúsculas, sin tildes y con guiones), que relaciona la rama con su tarjeta:
+
+| Rama | Tarjeta de Trello | Responsable | Revisa el pull request |
+|---|---|---|---|
+| `docs/t8-memoria-bitacora` | T8 – Memoria y bitácora | Alberto | Fabio |
+| `docs/t9-exposicion` | T9 – Preparar la exposición | Iván | Alberto |
+| `test/t7-prueba-estres` | T7 – Javadoc y pruebas | Fabio | Iván |
+
+- **Integración con pull requests:** cuando una rama termina, se abre un *pull request* hacia `main`. Otro integrante revisa los cambios (pestaña *Files changed*) y hace el *merge*; después se borra la rama. Antes de crear una rama nueva se actualiza `main` con `git pull`.
+- **Por qué ramas:** permiten trabajar a la vez sin romper `main`, revisar los cambios antes de integrarlos (en los primeros días se colaron en `main` cambios no deseados, ver apartado 9) y dejar constancia del trabajo de cada integrante.
+
+## 11. BITÁCORA
+
+Sprint de 5 días (se añade cada día al terminar). El día 1 se documenta con una captura del tablero Trello al empezar y otra al terminar. Del día 2 al 5, con una captura al final del día.
 
 ### Día 1 — miércoles 25/11/2026
 
@@ -245,26 +263,37 @@ Sprint de 5 días. El día 1 se documenta con una captura del tablero Trello al 
 
 ![Trello – Día 2, fin](bitacora/dia2_fin.png)
 
-### Día 3 — dd/mm/2026
+### Día 3 — viernes 27/11/2026
 
-- **Alberto:** …
-- **Iván:** …
-- **Fabio:** …
+**Trabajo realizado:**
 
-**Fin del día:** *(captura pendiente)*
+- **Todo el equipo:** simplifica el código reduciendo el diseño de 6 a 4 clases sin cambiar el comportamiento: el `enum` de tipos pasa a ser `Avion.Tipo` y la utilidad de log pasa a `GestorPistas.log()`. Así queda una clase por cada elemento del enunciado (main, torre, avión y meteo).
+- **Alberto:** añade métricas al programa (esperas por tipo, uso de pistas y activaciones de la regla) y compara 5 ejecuciones con la regla anti-inanición frente a 5 sin ella (apartado 8). Completa el Javadoc (sin avisos del generador), crea el diagrama de flujo entre clases y actualiza el diagrama UML, la memoria y el documento explicativo para la exposición. Sube el refactor al repositorio.
+- **Iván:** revisa el Javadoc y las pruebas de ejecución (T7 pasa a *Hecho*).
+- **Fabio:** mantiene el repositorio. Elimina `MEMORIA.md` del repositorio; se vuelve a añadir en el commit del refactor.
 
-### Día 4 — dd/mm/2026
+**Problemas del día:**
 
-- **Alberto:** …
-- **Iván:** …
-- **Fabio:** …
+- Al copiar el proyecto nuevo, VS Code mantenía abierta una pestaña del `GestorMeteo.java` antiguo con cambios sin guardar. Se cerró sin guardar para no sobrescribir la versión nueva.
+- La carpeta del proyecto nuevo no tenía `.git`. Se reconectó al repositorio (`git init`, `git remote add`, `git fetch`, `git reset origin/main`) y se descartaron los cambios en `.idea`.
 
-**Fin del día:** *(captura pendiente)*
+**Estado al terminar:** T1–T7 en *Hecho*; T8 (falta exportar la memoria a PDF) y T9 (exposición) *En curso*.
 
-### Día 5 — dd/mm/2026
+**Fin del día:**
 
-- **Alberto:** …
-- **Iván:** …
-- **Fabio:** …
+![Trello – Día 3, fin](bitacora/dia3_fin.png)
 
-**Fin del día:** *(captura pendiente)*
+### Día 4 — miércoles 02/12/2026
+
+**Trabajo realizado:**
+
+- **Todo el equipo:** revisión completa de la memoria técnica y reparto de la exposición oral entre los tres (T9, 1/2). La memoria pasa a *En revisión* (T8).
+- **Alberto:** genera la memoria en PDF (`GRUPO_4_TorreDeControl.pdf`) y el documento explicativo del funcionamiento del programa para preparar la exposición, y actualiza la bitácora.
+- **Iván:** revisa la memoria y prepara su parte de la exposición.
+- **Fabio:** revisa la memoria y prepara su parte de la exposición.
+
+**Estado al terminar:** T1–T7 en *Hecho*; T8 en *En revisión* (falta subir la memoria al aula virtual); T9 *En curso* (falta el ensayo).
+
+**Fin del día:**
+
+![Trello – Día 4, fin](bitacora/dia4_fin.png)
