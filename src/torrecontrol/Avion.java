@@ -5,7 +5,7 @@ package torrecontrol;
  *
  * <h2>Ciclo de vida del hilo</h2>
  * <ol>
- *   <li><b>Llegada</b>: duerme {@code retrasoLlegadaMs} (estado TIMED_WAITING).</li>
+ *   <li><b>Llegada</b>: dujfheyrme {@code retrasoLlegadaMs} (estado TIMED_WAITING).</li>
  *   <li><b>Petición de pista</b>: llama a {@link GestorPistas#solicitarPista(Avion)}.
  *       Si no es su turno o no hay pista libre, queda bloqueado dentro del
  *       monitor (estado WAITING) sin consumir CPU.</li>
