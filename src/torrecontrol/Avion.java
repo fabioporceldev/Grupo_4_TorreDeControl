@@ -5,12 +5,13 @@ package torrecontrol;
  *
  * <h2>Ciclo de vida del hilo</h2>
  * <ol>
- *   <li><b>Llegada</b>: dujfheyrme {@code retrasoLlegadaMs} (estado TIMED_WAITING).</li>
+ *   <li><b>Llegada</b>: duerme {@code retrasoLlegadaMs} (estado TIMED_WAITING).</li>
  *   <li><b>Petición de pista</b>: llama a {@link GestorPistas#solicitarPista(Avion)}.
  *       Si no es su turno o no hay pista libre, queda bloqueado dentro del
  *       monitor (estado WAITING) sin consumir CPU.</li>
- *   <li><b>Maniobra</b>: duerme {@value #DURACION_MANIOBRA_MS} ms <b>fuera</b> de la
- *       sección crítica, para que la otra pista pueda usarse a la vez.</li>
+ *   <li><b>Maniobra</b>: duerme {@code duracionManiobraMs} (por defecto
+ *       {@value #DURACION_MANIOBRA_MS} ms) <b>fuera</b> de la sección crítica,
+ *       para que la otra pista pueda usarse a la vez.</li>
  *   <li><b>Liberación</b>: llama a {@link GestorPistas#liberarPista(int, Avion)}
  *       dentro de un {@code finally}, así la pista se libera aunque el hilo sea
  *       interrumpido durante la maniobra.</li>
@@ -110,7 +111,7 @@ public class Avion extends Thread {
         }
     }
 
-    /** Duración de cada maniobra (aterrizaje o despegue): 3 segundos. */
+    /** Duración por defecto de cada maniobra (aterrizaje o despegue): 3 segundos. */
     public static final long DURACION_MANIOBRA_MS = 3000;
 
     /** Identificador del avión (1..12). */
@@ -119,12 +120,15 @@ public class Avion extends Thread {
     private final Tipo tipo;
     /** Milisegundos que tarda en llegar y pedir pista. */
     private final long retrasoLlegadaMs;
+    /** Milisegundos que dura su maniobra en pista. */
+    private final long duracionManiobraMs;
     /** Gestor de pistas compartido por todos los hilos. */
     private final GestorPistas torre;
 
     /**
-     * Crea un avión. Todos los aviones reciben la <b>misma</b> instancia de
-     * {@link GestorPistas}: así comparten el recurso.
+     * Crea un avión con la duración de maniobra por defecto
+     * ({@value #DURACION_MANIOBRA_MS} ms). Todos los aviones reciben la
+     * <b>misma</b> instancia de {@link GestorPistas}: así comparten el recurso.
      *
      * @param numero           identificador del avión (1..12).
      * @param tipo             maniobra que va a solicitar.
@@ -132,10 +136,26 @@ public class Avion extends Thread {
      * @param torre            gestor de pistas compartido.
      */
     public Avion(int numero, Tipo tipo, long retrasoLlegadaMs, GestorPistas torre) {
+        this(numero, tipo, retrasoLlegadaMs, DURACION_MANIOBRA_MS, torre);
+    }
+
+    /**
+     * Crea un avión indicando también cuánto dura su maniobra. Permite reducir
+     * los tiempos (por ejemplo, en las pruebas automáticas) sin cambiar el
+     * comportamiento del simulador.
+     *
+     * @param numero             identificador del avión (1..12).
+     * @param tipo               maniobra que va a solicitar.
+     * @param retrasoLlegadaMs   milisegundos que tarda en llegar y pedir pista.
+     * @param duracionManiobraMs milisegundos que dura la maniobra en pista.
+     * @param torre              gestor de pistas compartido.
+     */
+    public Avion(int numero, Tipo tipo, long retrasoLlegadaMs, long duracionManiobraMs, GestorPistas torre) {
         super("Avion-" + numero);
         this.numero = numero;
         this.tipo = tipo;
         this.retrasoLlegadaMs = retrasoLlegadaMs;
+        this.duracionManiobraMs = duracionManiobraMs;
         this.torre = torre;
     }
 
@@ -152,7 +172,7 @@ public class Avion extends Thread {
             Thread.sleep(retrasoLlegadaMs);
             int pista = torre.solicitarPista(this);
             try {
-                Thread.sleep(DURACION_MANIOBRA_MS); // maniobra fuera de la sección crítica
+                Thread.sleep(duracionManiobraMs); // maniobra fuera de la sección crítica
             } finally {
                 torre.liberarPista(pista, this);
             }
