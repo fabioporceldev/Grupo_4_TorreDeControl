@@ -21,36 +21,57 @@ package torrecontrol;
  */
 public class GestorMeteo extends Thread {
 
-    /** Momento en que se cierra la Pista 2: 10 segundos. */
+    /** Momento por defecto en que se cierra la Pista 2: 10 segundos. */
     public static final long INICIO_MS = 10_000;
 
-    /** Tiempo que la Pista 2 permanece cerrada: 8 segundos. */
+    /** Tiempo por defecto que la Pista 2 permanece cerrada: 8 segundos. */
     public static final long DURACION_CIERRE_MS = 8_000;
 
     /** Gestor de pistas compartido sobre el que actúa. */
     private final GestorPistas torre;
+    /** Milisegundos que espera antes de cerrar la Pista 2. */
+    private final long inicioMs;
+    /** Milisegundos que mantiene cerrada la Pista 2. */
+    private final long duracionCierreMs;
 
     /**
-     * Crea el hilo del meteo.
+     * Crea el hilo del meteo con los tiempos por defecto
+     * ({@value #INICIO_MS} ms y {@value #DURACION_CIERRE_MS} ms).
      *
      * @param torre gestor de pistas compartido sobre el que actúa.
      */
     public GestorMeteo(GestorPistas torre) {
-        super("GestorMeteo");
-        this.torre = torre;
+        this(torre, INICIO_MS, DURACION_CIERRE_MS);
     }
 
     /**
-     * Cuerpo del hilo: esperar 10 s, cerrar la Pista 2, esperar 8 s y reabrirla.
+     * Crea el hilo del meteo indicando sus tiempos. Permite reducirlos (por
+     * ejemplo, en las pruebas automáticas) sin cambiar el comportamiento del
+     * simulador.
+     *
+     * @param torre            gestor de pistas compartido sobre el que actúa.
+     * @param inicioMs         milisegundos que espera antes de cerrar la Pista 2.
+     * @param duracionCierreMs milisegundos que la Pista 2 permanece cerrada.
+     */
+    public GestorMeteo(GestorPistas torre, long inicioMs, long duracionCierreMs) {
+        super("GestorMeteo");
+        this.torre = torre;
+        this.inicioMs = inicioMs;
+        this.duracionCierreMs = duracionCierreMs;
+    }
+
+    /**
+     * Cuerpo del hilo: esperar {@code inicioMs}, cerrar la Pista 2, esperar
+     * {@code duracionCierreMs} y reabrirla (por defecto, 10 s y 8 s).
      */
     @Override
     public void run() {
         boolean pistaCerrada = false;
         try {
-            Thread.sleep(INICIO_MS);
+            Thread.sleep(inicioMs);
             torre.cerrarPista2();
             pistaCerrada = true;
-            Thread.sleep(DURACION_CIERRE_MS);
+            Thread.sleep(duracionCierreMs);
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
         } finally {
