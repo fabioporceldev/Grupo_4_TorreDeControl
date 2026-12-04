@@ -198,7 +198,7 @@ En todas las ejecuciones con regla saltó al menos una vez (entre 1 y 2 activaci
 
 ## 10. Metodología de trabajo: Scrum, Trello y Git
 
-**Scrum con Trello.** El trabajo se organizó como un sprint de 5 días en el tablero `GRUPO_4_TorreDeControl`, con las listas *Backlog · Por hacer (Sprint) · En curso · En revisión · Hecho*. Hay 9 tarjetas (T1–T9), cada una con su responsable, etiquetas de tipo (Análisis, Código, Git, Documentación) y una checklist. Las tarjetas se movieron cada día, y la bitácora (apartado 11) recoge una captura del tablero al final de cada jornada.
+**Scrum con Trello.** El trabajo se organizó como un sprint de 6 días (del 25/11 al 04/12/2026) en el tablero `GRUPO_4_TorreDeControl`, con las listas *Backlog · Por hacer (Sprint) · En curso · En revisión · Hecho*. Hay 9 tarjetas (T1–T9), cada una con su responsable, etiquetas de tipo (Análisis, Código, Git, Documentación) y una checklist. Las tarjetas se movieron cada día, y la bitácora (apartado 11) recoge una captura del tablero al final de cada jornada.
 
 **Git y GitHub.** El repositorio del grupo es `fabioporceldev/Grupo_4_TorreDeControl`. Los tres integrantes tienen permiso de escritura.
 
@@ -216,7 +216,7 @@ En todas las ejecuciones con regla saltó al menos una vez (entre 1 y 2 activaci
 
 ## 11. BITÁCORA
 
-Sprint de 5 días (se añade cada día al terminar). El día 1 se documenta con una captura del tablero Trello al empezar y otra al terminar. Del día 2 al 5, con una captura al final del día.
+Sprint de 6 días, del 25/11 al 04/12/2026. El día 1 se documenta con una captura del tablero Trello al empezar y otra al terminar; del día 2 al 6, con una captura al final del día.
 
 ### Día 1 — miércoles 25/11/2026
 
@@ -312,3 +312,29 @@ Sprint de 5 días (se añade cada día al terminar). El día 1 se documenta con 
 **Fin del día:**
 
 ![Trello – Día 5, fin](bitacora/dia5_fin.png)
+
+### Día 6 — viernes 04/12/2026 (cierre del sprint)
+
+**Trabajo realizado:**
+
+- **Todo el equipo:** ensayo de la exposición oral con el guion y el reparto acordados, incluidas las preguntas probables y las modificaciones de código en directo (T9). Revisión final y entrega de la memoria (T8).
+- **Alberto:** genera la versión final de la memoria (`GRUPO_4_TorreDeControl.pdf`) con la bitácora completa y la sube al aula virtual.
+- **Iván:** ensaya su parte de la exposición (reglas de turno, meteo, interbloqueo e interrupciones).
+- **Fabio:** ensaya su parte de la exposición (demostración en directo, métricas y metodología con Trello y Git).
+
+**Estado al terminar:** las 9 tarjetas (T1–T9) en *Hecho*, con todas las checklists completas. Sprint terminado.
+
+**Fin del día:**
+
+![Trello – Día 6, fin del sprint](bitacora/dia6_fin.png)
+
+### Resumen del sprint
+
+| Día | Fecha | Avance principal |
+|---|---|---|
+| 1 | 25/11 | Análisis, diseño, tablero, repositorio y primera versión completa del programa |
+| 2 | 26/11 | Revisión del código, Javadoc y diagrama de clases |
+| 3 | 27/11 | Simplificación a 4 clases, métricas, diagrama de flujo y comparativa con y sin la regla anti-inanición |
+| 4 | 02/12 | Revisión de la memoria, reparto de la exposición y trabajo con ramas y pull requests |
+| 5 | 03/12 | Continuación de la memoria y de la preparación de la exposición |
+| 6 | 04/12 | Ensayo de la exposición y entrega de la memoria |
